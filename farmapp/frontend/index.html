@@ -1,0 +1,243 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FasalSetu | Blue + Lavender</title>
+<style>
+:root{--navy:#18264a;--blue:#3267d6;--sky:#eaf1ff;--lav:#8a72d8;--lav2:#f0ecff;--ink:#25304a;--muted:#69748a;--white:#fff;--line:#dce3f1;--danger:#c84c69}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f8f9fd;color:var(--ink);line-height:1.55}
+.top{background:linear-gradient(90deg,var(--navy),#51468e);color:#fff;padding:8px 6%;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:14px 6%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;color:var(--navy)}.logo span{color:var(--lav)}nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:20px;font-size:14px}
+.hero{padding:72px 7%;background:radial-gradient(circle at 85% 20%,#e4dcff,transparent 30%),linear-gradient(135deg,#eef4ff,#fbfaff);display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.badge{display:inline-block;padding:7px 12px;border-radius:30px;background:var(--lav2);color:#624fae;font-size:12px;font-weight:900}
+h1{font-size:52px;line-height:1.05;color:var(--navy);margin:16px 0}h1 span{color:var(--blue)}.hero p{font-size:18px;color:var(--muted);max-width:700px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:10px;padding:12px 18px;min-height:46px;font-weight:800;cursor:pointer}.primary{background:var(--blue);color:#fff}.lav{background:var(--lav);color:#fff}.light{background:var(--lav2);color:#5c4ba5}
+.card,.panel,.feature,.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 25px #1c2b5c0b}
+.hero-card .score{font-size:34px;font-weight:900;color:var(--blue)}.risk{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+section{padding:62px 7%}.head{text-align:center;max-width:800px;margin:0 auto 34px}.head h2{font-size:34px;color:var(--navy);margin:0 0 8px}.head p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.feature{min-height:210px}.icon{font-size:30px}.feature h3{font-size:17px}.feature p,.step p{font-size:14px;color:var(--muted)}
+.demo{background:#f0f3ff}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.num{display:inline-flex;background:var(--blue);color:#fff;width:31px;height:31px;border-radius:50%;align-items:center;justify-content:center;font-weight:900}
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;margin:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:var(--sky);padding:13px;border-radius:10px}.metric strong{display:block;font-size:23px;color:var(--blue)}.metric span{font-size:12px;color:var(--muted)}
+.alert{background:#fff0f4;border-left:5px solid var(--danger);padding:14px;border-radius:8px;margin-top:13px}.recommend{background:var(--lav2);border-left:5px solid var(--lav);padding:14px;border-radius:8px;margin-top:10px}
+.contract{background:linear-gradient(135deg,#202f59,#51468e);color:#fff}.contract .head h2{color:#fff}.contract .head p{color:#e7e7f6}.form{background:#fff;color:var(--ink);max-width:900px;margin:auto;border-radius:16px;padding:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px}.total{margin-top:14px;padding:14px;background:var(--lav2);color:#5c4ba5;border-radius:9px;font-weight:900}
+footer{background:var(--navy);color:#dfe6ff;padding:32px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:13px 18px;border-radius:9px;display:none}.toast.show{display:block}
+@media(max-width:1000px){.features{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){nav .links{display:none}.hero,section{padding:45px 5%}h1{font-size:40px}.features,.dashboard,.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top{justify-content:center;text-align:center}}
+
+.quality-box{max-width:1050px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.upload-area{border:2px dashed #a79be0;border-radius:14px;background:var(--lav2);padding:22px;text-align:center}
+.photo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.photo-slot{min-height:110px;border:1px solid var(--line);border-radius:10px;background:#f8f9fd;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.photo-slot img{width:100%;height:110px;object-fit:cover}
+.quality-result{background:#f5f7ff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.quality-score{font-size:48px;font-weight:900;color:var(--blue)}
+.grade{display:inline-block;background:var(--lav2);color:#5c4ba5;border-radius:20px;padding:6px 12px;font-weight:900}
+.quality-metric{margin:12px 0}.quality-metric-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800}.bar{height:9px;background:#e8edf6;border-radius:20px;overflow:hidden;margin-top:5px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--lav))}
+.price-box{margin-top:15px;padding:15px;border-radius:10px;background:#eef4ff;color:#244d9c;font-weight:900}
+.limitation{margin-top:15px;padding:14px;border-left:5px solid #e6a23c;background:#fff6e8;border-radius:8px;font-size:13px}
+@media(max-width:800px){.quality-grid{grid-template-columns:1fr}.photo-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span>🌾 <b>FasalSetu</b> — Simple contract farming for everyone</span><span>English · मराठी · हिन्दी</span></div>
+<nav><div class="logo">Fasal<span>Setu</span> 🌾</div><div class="links"><a href="#features">Features</a><a href="#risk">Risk AI</a><a href="#contract">Contract</a><button class="btn primary" onclick="health()">API Status</button></div></nav>
+
+<header class="hero">
+<div>
+<span class="badge">AI CONTRACT-RISK PLATFORM</span>
+<h1>Safer crop contracts, <span>made simple.</span></h1>
+<p>FasalSetu connects farmers and buyers and continuously checks contract risk across weather, crop production, prices, quality, delivery and payments.</p>
+<div class="actions"><button class="btn primary" onclick="scrollToId('contract')">👨‍🌾 Create Contract</button><button class="btn lav" onclick="loadStats()">📊 View Dashboard</button></div>
+</div>
+<div class="card hero-card">
+<h2>Today's Risk Snapshot</h2>
+<div class="risk"><span>Buyer Trust</span><span class="score">94/100 🟢</span></div>
+<div class="risk"><span>Contract Risk</span><span class="score">18/100 🟢</span></div>
+<div class="risk"><span>Early Warning</span><b style="color:#c84c69">31% 🔴</b></div>
+<p style="color:var(--muted)">AI suggests reducing a 5T contract to 3.8T or sourcing the balance through an FPO.</p>
+</div>
+</header>
+
+<section id="features">
+<div class="head"><h2>Five core protections</h2><p>Focused features instead of a complicated marketplace.</p></div>
+<div class="features">
+<div class="feature"><div class="icon">🧠</div><h3>AI Contract Risk</h3><p>Predicts the chance that a contract may fail.</p></div>
+<div class="feature"><div class="icon">🤝</div><h3>Two-Sided Trust</h3><p>Rates both buyers and farmers.</p></div>
+<div class="feature"><div class="icon">🌦️</div><h3>Early Warning</h3><p>Flags weather and crop-production risk.</p></div>
+<div class="feature"><div class="icon">💰</div><h3>Price Protection</h3><p>Helps manage market-price changes.</p></div>
+<div class="feature"><div class="icon">⚖️</div><h3>Evidence Disputes</h3><p>Keeps contract, quality, delivery and payment evidence together.</p></div>
+</div>
+</section>
+
+<section class="demo">
+<div class="head"><h2>Simple judge demo</h2><p>Show one contract from start to finish.</p></div>
+<div class="steps">
+<div class="step"><span class="num">1</span><h3>Farmer</h3><p>3 acres of soybean.</p></div>
+<div class="step"><span class="num">2</span><h3>Match</h3><p>ABC Foods — 5 tonnes.</p></div>
+<div class="step"><span class="num">3</span><h3>Trust</h3><p>Buyer score: 94/100.</p></div>
+<div class="step"><span class="num">4</span><h3>Contract</h3><p>Price, quality and delivery agreed.</p></div>
+<div class="step"><span class="num">5</span><h3>Monitor</h3><p>Weather predicts 31% shortfall.</p></div>
+<div class="step"><span class="num">6</span><h3>Intervene</h3><p>Renegotiate quantity or use FPO sourcing.</p></div>
+<div class="step"><span class="num">7</span><h3>Deliver</h3><p>Digital crop ID + quality + quantity.</p></div>
+<div class="step"><span class="num">8</span><h3>Settle</h3><p>Payment completed and dispute avoided.</p></div>
+</div>
+</section>
+
+
+<section id="quality">
+<div class="head">
+<h2>📱 AI Quality Check</h2>
+<p>Scan visible produce characteristics, get a quality grade, and connect the result to a market-price range.</p>
+</div>
+<div class="quality-box">
+<div class="quality-grid">
+<div>
+<h3>1. Choose produce</h3>
+<select id="qualityCrop" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px">
+<option>Tomato</option><option>Potato</option><option>Wheat</option><option>Onion</option>
+</select>
+<h3 style="margin-top:22px">2. Take 2–3 photos</h3>
+<div class="upload-area">
+<p><b>📷 Scan with Camera</b></p>
+<p style="font-size:13px;color:var(--muted)">Capture a front view, close-up, and damaged area if present.</p>
+<input id="qualityPhotos" type="file" accept="image/*" capture="environment" multiple style="width:100%">
+</div>
+<div class="photo-list" id="photoPreview">
+<div class="photo-slot">Front view</div>
+<div class="photo-slot">Close-up</div>
+<div class="photo-slot">Damage area</div>
+</div>
+<button class="btn primary" style="width:100%;margin-top:16px" onclick="analyzeQuality()">🧠 Analyze Quality</button>
+<div id="qualityStatus" style="font-size:13px;color:var(--muted);margin-top:10px"></div>
+</div>
+<div class="quality-result">
+<h3>3. AI quality result</h3>
+<div id="qualityResult">
+<p style="color:var(--muted)">Your result will appear here after you upload at least 2 photos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="risk">
+<div class="head"><h2>AI Contract Intelligence</h2><p>Live data is served by the Flask backend.</p></div>
+<div class="dashboard">
+<div class="panel"><h3>Buyer Trust — ABC Foods</h3><div class="metrics"><div class="metric"><strong>94</strong><span>Trust score</span></div><div class="metric"><strong>97%</strong><span>Payment reliability</span></div><div class="metric"><strong>126</strong><span>Contracts</span></div></div></div>
+<div class="panel"><h3>Risk Intervention</h3><div class="alert"><b>🔴 High production risk</b><br>Potential 31% shortfall detected.</div><div class="recommend"><b>AI recommendation</b><br>Renegotiate 5T → 3.8T or source 1.2T through an FPO.</div></div>
+<div class="panel" style="grid-column:1/-1"><h3>Platform Statistics</h3><div id="stats" class="metrics"><div class="metric"><strong>—</strong><span>Contracts</span></div><div class="metric"><strong>—</strong><span>Contract value</span></div><div class="metric"><strong>18</strong><span>Average risk</span></div></div></div>
+</div>
+</section>
+
+<section id="contract" class="contract">
+<div class="head"><h2>Create a Digital Contract</h2><p>Submit this form to the backend and get a contract ID.</p></div>
+<div class="form">
+<div class="grid">
+<div class="field"><label>Farmer name</label><input id="farmer" placeholder="Ravi Patil"></div>
+<div class="field"><label>Buyer name</label><input id="buyer" placeholder="ABC Foods"></div>
+<div class="field"><label>Crop</label><input id="crop" value="Soybean"></div>
+<div class="field"><label>Quantity (kg)</label><input id="quantity" type="number" value="5000"></div>
+<div class="field"><label>Price (₹ / kg)</label><input id="price" type="number" value="42"></div>
+<div class="field"><label>Delivery date</label><input id="delivery" type="date"></div>
+</div>
+<div class="total">Expected value: <span id="total">₹2,10,000</span></div>
+<div class="actions"><button class="btn primary" onclick="createContract()">Generate Contract</button><button class="btn light" onclick="calculate()">Calculate Value</button></div>
+<div id="result" style="margin-top:14px;color:var(--blue);font-weight:800"></div>
+</div>
+</section>
+
+
+<button id="chatButton" onclick="toggleChat()" style="position:fixed;right:20px;bottom:20px;z-index:40;border:0;border-radius:50%;width:62px;height:62px;background:linear-gradient(135deg,#3267d6,#8a72d8);color:#fff;font-size:25px;box-shadow:0 8px 25px #18264a40;cursor:pointer">🤖</button>
+<div id="chatBox" style="display:none;position:fixed;right:20px;bottom:92px;width:min(370px,calc(100vw - 30px));height:500px;background:#fff;border:1px solid var(--line);border-radius:18px;z-index:39;box-shadow:0 15px 45px #18264a30;overflow:hidden">
+  <div style="background:linear-gradient(135deg,#18264a,#51468e);color:#fff;padding:15px">
+    <b>🤖 FasalSetu AI Assistant</b><br><span style="font-size:12px;color:#e7e7f6">Ask about farmers, contracts, risk, price or payments.</span>
+  </div>
+  <div id="chatMessages" style="height:365px;overflow:auto;padding:14px;background:#f8f9fd">
+    <div style="background:#f0ecff;color:#40356d;padding:10px;border-radius:10px;margin-bottom:10px">Namaste! I can help you find nearby farmers and understand contract risks. How can I help?</div>
+  </div>
+  <div style="display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)">
+    <input id="chatInput" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Ask me anything..." style="flex:1;padding:11px;border:1px solid var(--line);border-radius:9px">
+    <button class="btn primary" onclick="sendChat()">Send</button>
+  </div>
+</div>
+<footer><div><b>FasalSetu 🌾</b><br>AI contract-risk intelligence for stable agricultural trade.</div><div>Full-stack SIH prototype · Frontend + Flask API</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const API="http://localhost:5000/api";
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function calculate(){const q=+document.getElementById('quantity').value||0,p=+document.getElementById('price').value||0;document.getElementById('total').textContent="₹"+(q*p).toLocaleString("en-IN")}
+async function createContract(){
+ const payload={farmer:document.getElementById('farmer').value,buyer:document.getElementById('buyer').value,crop:document.getElementById('crop').value,quantity:document.getElementById('quantity').value,price:document.getElementById('price').value,delivery_date:document.getElementById('delivery').value};
+ try{const r=await fetch(API+"/contracts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");document.getElementById('result').textContent="✓ Contract "+d.id+" created · Value ₹"+d.value.toLocaleString("en-IN");toast("Contract created successfully");loadStats()}catch(e){toast("Backend not connected — start Flask first")}}
+async function loadStats(){try{const r=await fetch(API+"/stats");const d=await r.json();document.getElementById('stats').innerHTML=`<div class="metric"><strong>${d.contracts}</strong><span>Contracts</span></div><div class="metric"><strong>₹${Number(d.contracted_value).toLocaleString("en-IN")}</strong><span>Contract value</span></div><div class="metric"><strong>${d.avg_risk}</strong><span>Average risk</span></div>`;toast("Dashboard updated")}catch(e){toast("Start the backend to load live data")}}
+async function health(){try{const r=await fetch(API+"/health");const d=await r.json();toast("✓ "+d.service+" is online")}catch(e){toast("Backend offline — start Flask on port 5000")}}
+
+function toggleChat(){const box=document.getElementById("chatBox");box.style.display=box.style.display==="none"?"block":"none";if(box.style.display==="block")document.getElementById("chatInput").focus()}
+function addChat(text,who){
+ const area=document.getElementById("chatMessages");
+ const div=document.createElement("div");
+ div.textContent=text;
+ div.style.cssText="padding:10px;border-radius:10px;margin-bottom:10px;max-width:88%;"+(who==="user"?"margin-left:auto;background:#eaf1ff;color:#25304a":"background:#f0ecff;color:#40356d");
+ area.appendChild(div);area.scrollTop=area.scrollHeight;
+}
+async function sendChat(){
+ const input=document.getElementById("chatInput"), msg=input.value.trim();
+ if(!msg)return;
+ addChat(msg,"user");input.value="";
+ try{
+   const r=await fetch(API+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg,context:{location:currentLocation}})});
+   const d=await r.json();addChat(d.reply,"bot");
+ }catch(e){addChat("The assistant needs the backend to be running. Start Flask on port 5000 and try again.","bot")}
+}
+
+
+document.getElementById("qualityPhotos")?.addEventListener("change", function(){
+ const files=[...this.files].slice(0,3);
+ const slots=[...document.querySelectorAll("#photoPreview .photo-slot")];
+ slots.forEach((slot,i)=>{
+   if(files[i]){
+     const url=URL.createObjectURL(files[i]);
+     slot.innerHTML=`<img src="${url}" alt="Quality scan photo ${i+1}">`;
+   }
+ });
+ document.getElementById("qualityStatus").textContent=files.length+" photo(s) selected. "+(files.length>=2?"Ready to analyze.":"Please add at least 2 photos.");
+});
+
+async function analyzeQuality(){
+ const files=[...document.getElementById("qualityPhotos").files];
+ const crop=document.getElementById("qualityCrop").value;
+ const status=document.getElementById("qualityStatus");
+ if(files.length<2){status.textContent="Please upload at least 2 photos.";return}
+ status.textContent="Analyzing visible characteristics…";
+ try{
+   const r=await fetch(API+"/quality/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({crop,photos:Math.min(files.length,3)})});
+   const d=await r.json();
+   if(!r.ok)throw new Error(d.error||"Analysis failed");
+   document.getElementById("qualityResult").innerHTML=`
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+       <div><div class="quality-score">${d.score}/100</div><b>${d.crop} Quality</b></div>
+       <span class="grade">Grade ${d.grade}</span>
+     </div>
+     <div class="quality-metric"><div class="quality-metric-top"><span>Freshness</span><span>${d.freshness}%</span></div><div class="bar"><span style="width:${d.freshness}%"></span></div></div>
+     <div class="quality-metric"><div class="quality-metric-top"><span>Colour uniformity</span><span>${d.colour}%</span></div><div class="bar"><span style="width:${d.colour}%"></span></div></div>
+     <div class="quality-metric"><div class="quality-metric-top"><span>Visible damage</span><span>${d.damage}%</span></div><div class="bar"><span style="width:${100-d.damage}%"></span></div></div>
+     <p><b>Disease / rot risk:</b> ${d.disease}</p>
+     <div class="price-box">💰 Indicative fair-price range: ${d.price}<br><span style="font-size:12px;font-weight:600">Final pricing should use local mandi/market data.</span></div>
+     <div class="recommend" style="margin-top:12px"><b>Market recommendation:</b><br>${d.recommendation}</div>
+     <div class="limitation"><b>🔬 Important limitation:</b><br>${d.limitations.join(" ")}<br><br>Phone images assess visible characteristics; they do not reliably measure moisture %, pesticide residue, protein %, or internal damage.</div>
+   `;
+   status.textContent="✓ Quality analysis completed.";
+ }catch(e){status.textContent="Backend unavailable. Start Flask and try again."}
+}
+
+document.getElementById('quantity').addEventListener('input',calculate);document.getElementById('price').addEventListener('input',calculate);calculate();
+</script>
+</body>
+</html>
